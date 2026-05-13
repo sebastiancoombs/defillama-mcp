@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: DeFiLlama TVL & Yields MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi — no API key). USDC on Base via x402.
+servers:
+  - url: https://defillama-mcp.mtree.workers.dev
+x-pricing:
+  - path: /v1/protocols/list
+    method: POST
+    price: $0.02
+    amount: "0.02"
+    asset: USDC
+    network: base
+  - path: /v1/protocol/by_slug
+    method: POST
+    price: $0.03
+    amount: "0.03"
+    asset: USDC
+    network: base
+  - path: /v1/yields/pools
+    method: POST
+    price: $0.05
+    amount: "0.05"
+    asset: USDC
+    network: base
+  - path: /v1/chains/tvl
+    method: POST
+    price: $0.02
+    amount: "0.02"
+    asset: USDC
+    network: base
+  - path: /v1/stablecoins/circulating
+    method: POST
+    price: $0.03
+    amount: "0.03"
+    asset: USDC
+    network: base
+paths:
+  /v1/protocols/list:
+    post:
+      summary: All tracked DeFi protocols with current TVL + chain breakdown + 1d/7d/30d change
+      operationId: protocols_list
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category: { type: string, example: "Lending" }
+                chain: { type: string, example: "Base" }
+                min_tvl_usd: { type: number, example: 10000000 }
+                limit: { type: integer, example: 100 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/protocol/by_slug:
+    post:
+      summary: Single-protocol detail (TVL history per chain, current TVL, treasury, tokens, au
+      operationId: protocol_by_slug
+      x-x402-price-usd: 0.03
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug: { type: string, example: "aave" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/yields/pools:
+    post:
+      summary: Top yield pools across DeFi (APY/TVL/IL risk/exposure). yields.llama.fi/pools wi
+      operationId: yields_pools
+      x-x402-price-usd: 0.05
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chain: { type: string, example: "Base" }
+                project: { type: string, example: "aave" }
+                min_tvl_usd: { type: number, example: 1000000 }
+                min_apy: { type: number, example: 5 }
+                limit: { type: integer, example: 50 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/chains/tvl:
+    post:
+      summary: Per-chain TVL leaderboard with 24h/7d/30d deltas. /chains. $0.02.
+      operationId: chains_tvl
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit: { type: integer, example: 50 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/stablecoins/circulating:
+    post:
+      summary: Per-stablecoin per-chain circulating supply (USDC/USDT/DAI/FRAX/etc.). stablecoi
+      operationId: stablecoins_circulating
+      x-x402-price-usd: 0.03
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                include_prices: { type: boolean, example: False }
+                limit: { type: integer, example: 50 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }

@@ -1,0 +1,18 @@
+{
+  "name": "@money-tree/defillama-mcp",
+  "version": "0.1.0",
+  "description": "Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi — no API key). USDC on Base via x402.",
+  "private": true,
+  "type": "module",
+  "main": "src/worker.js",
+  "scripts": {
+    "wrangler:dev": "wrangler dev",
+    "wrangler:deploy": "wrangler deploy",
+    "wrangler:dry-run": "wrangler deploy --dry-run --outdir=.wrangler-dryrun"
+  },
+  "dependencies": {
+    "@coinbase/x402": "^2.1.0",
+    "hono": "^4.6.0",
+    "x402-hono": "^1.2.0"
+  }
+}

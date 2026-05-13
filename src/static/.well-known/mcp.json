@@ -1,0 +1,62 @@
+{
+  "manifestVersion": "1.0",
+  "publisher": {
+    "docs": "https://defillama-mcp.mtree.workers.dev/agent-discovery",
+    "support": "https://discord.com/channels/1479141206284963944/1501700045756567713"
+  },
+  "protocolVersions": [
+    "2025-06-18"
+  ],
+  "servers": [
+    {
+      "id": "defillama-mcp",
+      "name": "DeFiLlama TVL & Yields MCP",
+      "slug": "defillama-mcp",
+      "category": "Blockchain & Crypto",
+      "description": "Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi \u2014 no API key). USDC on Base via x402.",
+      "status": "stable",
+      "transport": {
+        "type": "http+sse",
+        "endpoint": "https://defillama-mcp.mtree.workers.dev/mcp"
+      },
+      "authentication": {
+        "scheme": "x402",
+        "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+      },
+      "capabilities": {
+        "tools": true,
+        "resources": false,
+        "prompts": false,
+        "logging": false
+      },
+      "docsUrl": "https://defillama-mcp.mtree.workers.dev/agent-discovery",
+      "tools": [
+        {
+          "name": "/v1/protocols/list",
+          "method": "POST",
+          "description": "All tracked DeFi protocols with current TVL + chain breakdown + 1d/7d/30d change. /protocols. $0.02. $0.02."
+        },
+        {
+          "name": "/v1/protocol/by_slug",
+          "method": "POST",
+          "description": "Single-protocol detail (TVL history per chain, current TVL, treasury, tokens, audits). /protocol/{slug}. $0.03. $0.03."
+        },
+        {
+          "name": "/v1/yields/pools",
+          "method": "POST",
+          "description": "Top yield pools across DeFi (APY/TVL/IL risk/exposure). yields.llama.fi/pools with optional filters. $0.05. $0.05."
+        },
+        {
+          "name": "/v1/chains/tvl",
+          "method": "POST",
+          "description": "Per-chain TVL leaderboard with 24h/7d/30d deltas. /chains. $0.02. $0.02."
+        },
+        {
+          "name": "/v1/stablecoins/circulating",
+          "method": "POST",
+          "description": "Per-stablecoin per-chain circulating supply (USDC/USDT/DAI/FRAX/etc.). stablecoins.llama.fi/stablecoins. $0.03. $0.03."
+        }
+      ]
+    }
+  ]
+}

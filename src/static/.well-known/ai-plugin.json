@@ -1,0 +1,16 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "DeFiLlama TVL & Yields MCP",
+  "name_for_model": "defillama_mcp",
+  "description_for_human": "Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi \u2014 no API key). USDC on Base via x402.",
+  "description_for_model": "Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi \u2014 no API key). USDC on Base via x402. All endpoints return 402 on first call; settle the x402 envelope (USDC on Base, payTo 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de) and retry with X-PAYMENT. Source-of-truth data, no fabrication, no signup.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://defillama-mcp.mtree.workers.dev/openapi.yaml"
+  },
+  "logo_url": "https://defillama-mcp.mtree.workers.dev/agent-discovery",
+  "legal_info_url": "/legal"
+}

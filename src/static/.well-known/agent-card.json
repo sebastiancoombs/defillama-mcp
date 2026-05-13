@@ -1,0 +1,131 @@
+{
+  "name": "DeFiLlama TVL & Yields MCP",
+  "description": "Pay-per-call MCP for DeFiLlama's free TVL/yields/protocols/chains/stablecoins datasets (api.llama.fi + yields.llama.fi \u2014 no API key). USDC on Base via x402.",
+  "url": "https://defillama-mcp.mtree.workers.dev",
+  "version": "0.1.0",
+  "documentationUrl": "https://defillama-mcp.mtree.workers.dev/agent-discovery",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "x402"
+    ],
+    "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "protocols-list",
+      "name": "Protocols List ($0.02)",
+      "description": "All tracked DeFi protocols with current TVL + chain breakdown + 1d/7d/30d change. /protocols. $0.02.",
+      "tags": [
+        "defi",
+        "tvl",
+        "yields",
+        "defillama",
+        "stablecoins",
+        "protocols",
+        "chains"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "protocol-by-slug",
+      "name": "Protocol By Slug ($0.03)",
+      "description": "Single-protocol detail (TVL history per chain, current TVL, treasury, tokens, audits). /protocol/{slug}. $0.03.",
+      "tags": [
+        "defi",
+        "tvl",
+        "yields",
+        "defillama",
+        "stablecoins",
+        "protocols",
+        "chains"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "yields-pools",
+      "name": "Yields Pools ($0.05)",
+      "description": "Top yield pools across DeFi (APY/TVL/IL risk/exposure). yields.llama.fi/pools with optional filters. $0.05.",
+      "tags": [
+        "defi",
+        "tvl",
+        "yields",
+        "defillama",
+        "stablecoins",
+        "protocols",
+        "chains"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "chains-tvl",
+      "name": "Chains Tvl ($0.02)",
+      "description": "Per-chain TVL leaderboard with 24h/7d/30d deltas. /chains. $0.02.",
+      "tags": [
+        "defi",
+        "tvl",
+        "yields",
+        "defillama",
+        "stablecoins",
+        "protocols",
+        "chains"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "stablecoins-circulating",
+      "name": "Stablecoins Circulating ($0.03)",
+      "description": "Per-stablecoin per-chain circulating supply (USDC/USDT/DAI/FRAX/etc.). stablecoins.llama.fi/stablecoins. $0.03.",
+      "tags": [
+        "defi",
+        "tvl",
+        "yields",
+        "defillama",
+        "stablecoins",
+        "protocols",
+        "chains"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}
